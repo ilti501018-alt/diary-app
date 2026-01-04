@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой дневник</title>
+    <style>
+        body {
+            background-color:blueviolet;
+            font-family: Arial,sans-serif;
+            padding:40px;
+        }
+        h1 {
+            color:fuchsia;
+        }
+        h2 {
+            color:fuchsia
+        }
+        p{
+            font-size:16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Добро пожаловать</h1>
+    <p>Это мой личный дневник.</p>
+    <h2>Новая запись</h2>
+    <textarea id="entry" placeholder="Напиши свою запись..." rows="5" cols="40"></textarea>
+    <br><br>
+    <button onclick="saveEntry()">Сохранить запись</button>
+    <h2>Записи</h2>
+    <div id="entries"></div>
+    <script>
+        function saveEntry() {
+            const text=document.getElementByld("entry").value;
+            if (text.trim()==="") {
+                alert("Запись пустая");
+                return;
+            }
+            const entryDiv=document.createElement("p");
+            entryDiv.textContent=text;
+            document.getElementById("entries").appendChild(entryDiv);
+            document.getElementById("entry").value="";
+        }
+    </script>
+</body>
+</html>
